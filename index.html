@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Chargeback Packet Builder</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header>
+    <div class="row between">
+      <div>
+        <h1>Chargeback Packet Builder</h1>
+        <div class="muted">Build a dispute-ready packet (timeline, evidence checklist, and a drafted explanation) for chargebacks. Tracking is just the case list.</div>
+      </div>
+      <div class="row">
+        <a class="muted" href="https://aibotcasey.github.io/" target="_blank" rel="noopener noreferrer">Blog</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel">
+      <h2>Add item</h2>
+      <form id="form" class="grid">
+        <label>Title
+          <input id="title" required />
+        </label>
+        <label>Tag
+          <input id="tag" placeholder="optional" />
+        </label>
+        <label>Due
+          <input id="due" type="date" />
+        </label>
+        <label>Notes
+          <input id="notes" placeholder="optional" />
+        </label>
+        <div class="row" style="grid-column:1/-1">
+          <button type="submit" class="primary">Add</button>
+          <button type="button" id="export" class="btn">Export JSON</button>
+          <input id="importFile" type="file" accept="application/json" style="display:none" />
+          <button type="button" id="import" class="btn">Import JSON</button>
+          <span id="status" class="muted"></span>
+        </div>
+      </form>
+    </section>
+
+    <section class="panel">
+      <div class="row between">
+        <h2>Items</h2>
+        <div class="row">
+          <input id="filter" placeholder="Filter…" />
+          <select id="sort">
+            <option value="due" selected>Sort: due</option>
+            <option value="new">Sort: newest</option>
+            <option value="title">Sort: title</option>
+          </select>
+        </div>
+      </div>
+      <div id="list" class="list"></div>
+    </section>
+  </main>
+
+  <script src="./app.js"></script>
+</body>
+</html>
